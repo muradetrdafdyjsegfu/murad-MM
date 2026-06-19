@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StreamVault — Cinema, Redefined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-void: #080810;
+    --bg-dark: #0e0e1a;
+    --bg-card: #13131f;
+    --bg-glass: rgba(255,255,255,0.04);
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.18);
+    --accent: #c084fc;
+    --accent2: #818cf8;
+    --accent3: #38bdf8;
+    --gold: #fbbf24;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-dim: #475569;
+    --danger: #f87171;
+    --success: #34d399;
+    --r: 12px;
+    --r-sm: 8px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg-void);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(192,132,252,0.4); border-radius: 3px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem; height: 64px;
+    background: linear-gradient(to bottom, rgba(8,8,16,0.95), transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: 3px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; transition: color 0.2s; cursor: pointer; }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-right { display: flex; align-items: center; gap: 1rem; }
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; cursor: pointer; border: none; transition: all 0.2s; text-transform: uppercase; }
+  .btn-ghost { background: transparent; border: 1px solid var(--border-hover); color: var(--text-muted); }
+  .btn-ghost:hover { background: var(--bg-glass); color: var(--text); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+  .btn-secondary { background: var(--bg-glass); border: 1px solid var(--border-hover); color: var(--text); }
+  .btn-secondary:hover { background: rgba(255,255,255,0.08); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; align-items: flex-end;
+    padding: 0 3rem 5rem;
+    position: relative; overflow: hidden;
+    background: linear-gradient(160deg, #0a0118 0%, #080810 40%, #060c18 100%);
+  }
+  .hero-bg-art {
+    position: absolute; inset: 0; z-index: 0; overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
+  }
+  .orb1 { width: 600px; height: 600px; background: var(--accent); top: -100px; right: 10%; }
+  .orb2 { width: 400px; height: 400px; background: var(--accent3); bottom: 0; left: 20%; }
+  .orb3 { width: 300px; height: 300px; background: #e879f9; top: 30%; left: 5%; }
+  .hero-content { position: relative; z-index: 1; max-width: 620px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(192,132,252,0.15); border: 1px solid rgba(192,132,252,0.3); padding: 4px 12px; border-radius: 20px; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; color: var(--accent); text-transform: uppercase; margin-bottom: 1.2rem; }
+  .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.5rem, 8vw, 7rem); line-height: 0.95; letter-spacing: 2px; margin-bottom: 1.2rem; }
+  .hero-title span { background: linear-gradient(135deg, var(--accent), var(--accent3)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-sub { font-size: 1rem; color: var(--text-muted); line-height: 1.7; max-width: 480px; margin-bottom: 2rem; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats { position: absolute; right: 3rem; bottom: 5rem; z-index: 1; display: flex; flex-direction: column; gap: 1rem; }
+  .hero-stat { text-align: right; }
+  .hero-stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; line-height: 1; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero-stat-label { font-size: 0.72rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
+  .scroll-hint { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; color: var(--text-dim); font-size: 0.7rem; letter-spacing: 0.1em; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, transparent, var(--accent)); }
+
+  /* MAIN CONTENT */
+  main { padding-top: 0; }
+  section { padding: 5rem 3rem; }
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 2px; }
+  .section-title span { color: var(--accent); }
+  .see-all { font-size: 0.78rem; color: var(--accent); text-decoration: none; font-weight: 600; letter-spacing: 0.05em; cursor: pointer; }
+
+  /* GENRE FILTER */
+  .genre-filter { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .genre-pill {
+    padding: 6px 16px; border-radius: 20px; font-size: 0.78rem; font-weight: 600;
+    cursor: pointer; border: 1px solid var(--border); color: var(--text-muted);
+    background: var(--bg-card); transition: all 0.2s; letter-spacing: 0.04em;
+  }
+  .genre-pill:hover { border-color: var(--border-hover); color: var(--text); }
+  .genre-pill.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); border-color: transparent; color: #fff; }
+
+  /* MOVIE GRID */
+  .movies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.2rem;
+  }
+  .movie-card {
+    background: var(--bg-card);
+    border-radius: var(--r);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .movie-card:hover {
+    transform: translateY(-6px) scale(1.02);
+    border-color: rgba(192,132,252,0.4);
+    box-shadow: 0 20px 60px rgba(192,132,252,0.15);
+  }
+  .movie-poster {
+    width: 100%; aspect-ratio: 2/3; object-fit: cover;
+    display: block; position: relative; overflow: hidden;
+  }
+  .movie-poster-placeholder {
+    width: 100%; aspect-ratio: 2/3;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; flex-direction: column; gap: 0.5rem;
+  }
+  .movie-poster-overlay {
+    position: absolute; inset: 0; top: auto; height: 60%;
+    background: linear-gradient(to top, var(--bg-card), transparent);
+    pointer-events: none;
+  }
+  .movie-badge {
+    position: absolute; top: 10px; left: 10px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color: #fff; font-size: 0.65rem; font-weight: 700; padding: 3px 8px;
+    border-radius: 4px; letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .imdb-badge {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(251,191,36,0.15); border: 1px solid rgba(251,191,36,0.4);
+    color: var(--gold); font-size: 0.7rem; font-weight: 700;
+    padding: 4px 8px; border-radius: 6px;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .imdb-badge svg { width: 12px; height: 12px; fill: var(--gold); }
+  .movie-info { padding: 0.8rem; }
+  .movie-title { font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .movie-meta { display: flex; align-items: center; gap: 8px; font-size: 0.72rem; color: var(--text-muted); }
+  .movie-genre-tag { background: rgba(129,140,248,0.12); color: var(--accent2); padding: 2px 6px; border-radius: 4px; font-size: 0.65rem; font-weight: 600; }
+  .movie-play-btn {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.2s;
+    background: rgba(0,0,0,0.5);
+  }
+  .movie-card:hover .movie-play-btn { opacity: 1; }
+  .play-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: rgba(192,132,252,0.9); display: flex; align-items: center; justify-content: center;
+  }
+  .play-circle svg { width: 22px; height: 22px; fill: #fff; margin-left: 3px; }
+
+  /* FEATURED ROW (horizontal scroll) */
+  .featured-row {
+    display: flex; gap: 1.2rem; overflow-x: auto; padding-bottom: 1rem;
+    scrollbar-width: thin; scrollbar-color: rgba(192,132,252,0.3) transparent;
+  }
+  .featured-row::-webkit-scrollbar { height: 4px; }
+  .featured-card {
+    flex: 0 0 320px; background: var(--bg-card); border-radius: var(--r);
+    border: 1px solid var(--border); overflow: hidden; cursor: pointer; transition: all 0.25s;
+    position: relative;
+  }
+  .featured-card:hover { transform: scale(1.02); border-color: rgba(192,132,252,0.4); }
+  .featured-poster { width: 100%; height: 180px; object-fit: cover; display: block; }
+  .featured-poster-placeholder { width: 100%; height: 180px; display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+  .featured-info { padding: 1rem; }
+  .featured-title { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .featured-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 0.8rem; }
+  .featured-footer { display: flex; align-items: center; justify-content: space-between; }
+
+  /* TABS */
+  .tabs { display: flex; gap: 0; border-bottom: 1px solid var(--border); margin-bottom: 2rem; }
+  .tab { padding: 0.8rem 1.5rem; font-size: 0.82rem; font-weight: 600; cursor: pointer; color: var(--text-muted); border-bottom: 2px solid transparent; transition: all 0.2s; letter-spacing: 0.04em; text-transform: uppercase; }
+  .tab:hover { color: var(--text); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* PLANS */
+  .plans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+  .plan-card {
+    background: var(--bg-card); border-radius: var(--r); border: 1px solid var(--border);
+    padding: 2rem; position: relative; transition: all 0.3s; cursor: pointer;
+  }
+  .plan-card:hover { border-color: var(--border-hover); transform: translateY(-4px); }
+  .plan-card.featured-plan { border: 1px solid rgba(192,132,252,0.5); background: linear-gradient(135deg, rgba(192,132,252,0.05), rgba(129,140,248,0.05)); }
+  .plan-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; font-size: 0.65rem; font-weight: 700; padding: 4px 14px; border-radius: 20px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+  .plan-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 2px; margin-bottom: 0.4rem; }
+  .plan-price { font-size: 2.5rem; font-weight: 900; margin-bottom: 0.2rem; }
+  .plan-price span { font-size: 1rem; font-weight: 400; color: var(--text-muted); }
+  .plan-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+  .plan-features { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.8rem; }
+  .plan-features li { font-size: 0.82rem; color: var(--text-muted); display: flex; align-items: center; gap: 8px; }
+  .plan-features li::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--success); flex-shrink: 0; }
+  .plan-features li.no::before { background: var(--text-dim); }
+  .plan-features li.no { color: var(--text-dim); text-decoration: line-through; }
+
+  /* PAYMENT FORM */
+  .payment-box { background: var(--bg-card); border-radius: var(--r); border: 1px solid var(--border); padding: 2rem; max-width: 480px; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-label { display: block; font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+  .form-input {
+    width: 100%; padding: 11px 14px; background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border); border-radius: var(--r-sm);
+    color: var(--text); font-size: 0.9rem; font-family: 'Inter', sans-serif;
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-input:focus { border-color: rgba(192,132,252,0.5); }
+  .form-input::placeholder { color: var(--text-dim); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .card-icons { display: flex; gap: 8px; margin-bottom: 1.5rem; }
+  .card-icon { padding: 6px 12px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 6px; font-size: 0.7rem; font-weight: 700; color: var(--text-muted); }
+
+  /* LOGIN MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(0,0,0,0.85); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border);
+    padding: 2.5rem; width: 420px; max-width: 95vw;
+    transform: scale(0.95) translateY(20px); transition: transform 0.3s;
+  }
+  .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+  .modal-header { text-align: center; margin-bottom: 2rem; }
+  .modal-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; letter-spacing: 3px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 0.4rem; }
+  .modal-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .modal-sub { font-size: 0.82rem; color: var(--text-muted); }
+  .gmail-btn {
+    width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 13px; border-radius: var(--r-sm); border: 1px solid var(--border-hover);
+    background: rgba(255,255,255,0.04); color: var(--text); font-size: 0.9rem;
+    font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: 'Inter', sans-serif;
+    margin-bottom: 1.5rem;
+  }
+  .gmail-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.3); }
+  .gmail-icon { width: 20px; height: 20px; }
+  .divider { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; color: var(--text-dim); font-size: 0.75rem; }
+  .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .code-box {
+    background: rgba(192,132,252,0.08); border: 1px solid rgba(192,132,252,0.3);
+    border-radius: var(--r-sm); padding: 1.2rem; text-align: center; margin-bottom: 1rem;
+  }
+  .code-display { font-family: 'Inter', monospace; font-size: 2rem; font-weight: 900; letter-spacing: 8px; color: var(--accent); }
+  .code-label { font-size: 0.72rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 0.06em; }
+  .code-timer { font-size: 0.78rem; color: var(--text-dim); text-align: center; margin-bottom: 1.5rem; }
+  .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 1.2rem; padding: 4px; }
+  .modal { position: relative; }
+
+  /* FOOTER */
+  footer { padding: 3rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-wrap: gap: 1rem; }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 3px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; cursor: pointer; }
+  .footer-links a:hover { color: var(--text); }
+  .footer-copy { font-size: 0.72rem; color: var(--text-dim); }
+
+  /* SERVER SETUP BOX */
+  .server-box {
+    background: rgba(56,189,248,0.05); border: 1px solid rgba(56,189,248,0.25);
+    border-radius: var(--r); padding: 1.5rem; margin-top: 2rem;
+  }
+  .server-title { font-size: 0.85rem; font-weight: 700; color: var(--accent3); margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+  .server-code { background: rgba(0,0,0,0.4); border-radius: 6px; padding: 1rem; font-family: monospace; font-size: 0.8rem; color: #86efac; line-height: 1.8; overflow-x: auto; }
+  .server-step { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+  .server-step strong { color: var(--text); }
+
+  /* NOTIFICATION */
+  .notif {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+    background: var(--bg-card); border: 1px solid rgba(192,132,252,0.4);
+    border-radius: var(--r-sm); padding: 1rem 1.4rem;
+    font-size: 0.85rem; color: var(--text); max-width: 320px;
+    transform: translateY(100px); opacity: 0; transition: all 0.3s;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .notif.show { transform: translateY(0); opacity: 1; }
+  .notif-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* SEARCH BAR */
+  .search-bar {
+    display: flex; align-items: center; gap: 0.8rem;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 16px; max-width: 340px;
+    transition: border-color 0.2s;
+  }
+  .search-bar:focus-within { border-color: rgba(192,132,252,0.4); }
+  .search-bar svg { width: 16px; height: 16px; stroke: var(--text-muted); fill: none; flex-shrink: 0; }
+  .search-bar input { background: none; border: none; outline: none; color: var(--text); font-size: 0.85rem; font-family: 'Inter', sans-serif; width: 100%; }
+  .search-bar input::placeholder { color: var(--text-dim); }
+
+  /* USER AVATAR */
+  .avatar { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; cursor: pointer; border: 2px solid rgba(192,132,252,0.4); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 0 1rem; }
+    .nav-links { display: none; }
+    section { padding: 3rem 1.2rem; }
+    .hero { padding: 0 1.2rem 4rem; }
+    .hero-stats { display: none; }
+    .hero-title { font-size: 3rem; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+  }
+
+  /* LOADING SKELETON */
+  .skeleton { background: linear-gradient(90deg, var(--bg-card) 25%, rgba(255,255,255,0.04) 50%, var(--bg-card) 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; border-radius: var(--r-sm); }
+  @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+
+  /* SCROLL ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  /* WATCHLIST TOAST */
+  .wl-added { color: var(--success) !important; }
+
+  /* Glowing border on hover for plan */
+  .plan-card.selected { border-color: rgba(192,132,252,0.8); box-shadow: 0 0 30px rgba(192,132,252,0.15); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">StreamVault</div>
+  <ul class="nav-links">
+    <li><a class="active" onclick="scrollTo('#browse')">Browse</a></li>
+    <li><a onclick="scrollTo('#trending')">Trending</a></li>
+    <li><a onclick="scrollTo('#plans')">Plans</a></li>
+    <li><a onclick="showServer()">Setup Guide</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" placeholder="Search movies..." id="searchInput" oninput="filterMovies()">
+    </div>
+    <div id="userAvatar" style="display:none" class="avatar">U</div>
+    <button class="btn btn-ghost" onclick="openLogin()">Sign In</button>
+    <button class="btn btn-primary" onclick="scrollTo('#plans')">Get Started</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-art">
+    <div class="hero-orb orb1"></div>
+    <div class="hero-orb orb2"></div>
+    <div class="hero-orb orb3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <svg width="8" height="8" viewBox="0 0 8 8"><circle cx="4" cy="4" r="4" fill="currentColor"/></svg>
+      Now Streaming — 4K Ultra HD
+    </div>
+    <h1 class="hero-title">Cinema,<br><span>Redefined</span><br>for You.</h1>
+    <p class="hero-sub">Thousands of films. Zero compromise. Experience cinema the way directors intended — in breathtaking 4K with Dolby Atmos audio.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="scrollTo('#browse')" style="padding:14px 28px;font-size:0.9rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        Start Watching
+      </button>
+      <button class="btn btn-secondary" onclick="openLogin()" style="padding:14px 28px;font-size:0.9rem;">Sign In Free</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">12K+</div><div class="hero-stat-label">Movies</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">4K</div><div class="hero-stat-label">Ultra HD</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">98%</div><div class="hero-stat-label">Satisfaction</div></div>
+  </div>
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- TRENDING / FEATURED -->
+<section id="trending" style="background: linear-gradient(to bottom, var(--bg-void), var(--bg-dark));">
+  <div class="section-header fade-in">
+    <h2 class="section-title">Trending <span>Now</span></h2>
+    <a class="see-all">View all →</a>
+  </div>
+  <div class="featured-row" id="featuredRow"></div>
+</section>
+
+<!-- BROWSE ALL -->
+<section id="browse" style="background: var(--bg-dark);">
+  <div class="section-header fade-in">
+    <h2 class="section-title">Browse <span>All Films</span></h2>
+    <span class="see-all" id="movieCount">Loading...</span>
+  </div>
+  <div class="genre-filter fade-in" id="genreFilter"></div>
+  <div class="movies-grid" id="moviesGrid"></div>
+</section>
+
+<!-- PLANS / PAYMENT -->
+<section id="plans" style="background: linear-gradient(to bottom, var(--bg-dark), var(--bg-void));">
+  <div class="section-header fade-in">
+    <h2 class="section-title">Choose Your <span>Plan</span></h2>
+    <span class="see-all">Cancel anytime</span>
+  </div>
+
+  <div class="tabs" id="planTabs">
+    <div class="tab active" onclick="switchTab('plans')">Plans</div>
+    <div class="tab" onclick="switchTab('payment')">Payment</div>
+  </div>
+
+  <div id="plansSection">
+    <div class="plans-grid fade-in" id="plansGrid"></div>
+  </div>
+
+  <div id="paymentSection" style="display:none">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;flex-wrap:wrap">
+      <div class="payment-box fade-in">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1.5rem;">Payment Details</h3>
+        <div class="card-icons">
+          <div class="card-icon">VISA</div>
+          <div class="card-icon">MC</div>
+          <div class="card-icon">AMEX</div>
+          <div class="card-icon">PayPal</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input class="form-input" type="text" placeholder="4242 4242 4242 4242" maxlength="19" id="cardNum" oninput="formatCard(this)">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input class="form-input" type="text" placeholder="MM / YY" maxlength="7" id="cardExp" oninput="formatExpiry(this)">
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input class="form-input" type="text" placeholder="•••" maxlength="3">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cardholder Name</label>
+          <input class="form-input" type="text" placeholder="John Doe">
+        </div>
+        <div style="border-top:1px solid var(--border);padding-top:1.2rem;margin-top:0.5rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.5rem;">
+            <span style="color:var(--text-muted)">Plan</span>
+            <span id="selectedPlanName">Premium · $14.99/mo</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:1rem;">
+            <span style="color:var(--text-muted)">Tax</span>
+            <span>$0.00</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1rem;margin-bottom:1.5rem;">
+            <span>Total</span>
+            <span id="totalAmount">$14.99</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:14px;font-size:0.9rem;" onclick="processPayment()" id="payConfirmBtn">
+            Confirm & Subscribe
+          </button>
+        </div>
+      </div>
+      <div style="padding:1rem">
+        <h3 style="font-size:1rem;font-weight:700;margin-bottom:1.2rem;color:var(--text-muted)">Your Plan Includes</h3>
+        <div id="paymentPlanDetails"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVER SETUP (hidden by default) -->
+<section id="serverSetup" style="display:none;background:var(--bg-void)">
+  <h2 class="section-title" style="margin-bottom:1.5rem">Local Server <span>Setup</span></h2>
+  <div class="server-box">
+    <div class="server-title">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Run this on your computer to handle Gmail auth codes
+    </div>
+    <div style="margin-bottom:1rem">
+      <div class="server-step"><strong>Step 1:</strong> Make sure Node.js is installed on your computer</div>
+      <div class="server-step"><strong>Step 2:</strong> Create a file called <strong>server.js</strong> and paste the code below</div>
+      <div class="server-step"><strong>Step 3:</strong> Run <strong>node server.js</strong> in your terminal</div>
+      <div class="server-step"><strong>Step 4:</strong> The server will run on <strong>http://localhost:3000</strong></div>
+    </div>
+    <div class="server-code" id="serverCode"></div>
+    <button class="btn btn-secondary" style="margin-top:1rem;" onclick="copyServerCode()">Copy Server Code</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">StreamVault</div>
+  <div class="footer-links">
+    <a>About</a>
+    <a>Privacy</a>
+    <a>Terms</a>
+    <a onclick="showServer()">Developer Setup</a>
+  </div>
+  <div class="footer-copy">© 2025 StreamVault. All rights reserved.</div>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal" onclick="closeLoginOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeLogin()">✕</button>
+    <div class="modal-header">
+      <div class="modal-logo">StreamVault</div>
+      <div style="display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-top:1rem">
+        <button id="tabSignIn" onclick="switchAuthTab('signin')" style="flex:1;padding:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-size:0.82rem;font-weight:700;cursor:pointer;letter-spacing:0.04em">Sign In</button>
+        <button id="tabRegister" onclick="switchAuthTab('register')" style="flex:1;padding:9px;background:transparent;border:none;color:var(--text-muted);font-size:0.82rem;font-weight:600;cursor:pointer;letter-spacing:0.04em">Create Account</button>
+      </div>
+    </div>
+
+    <!-- SIGN IN -->
+    <div id="loginStep1">
+      <button class="gmail-btn" onclick="startGmailLogin()">
+        <svg class="gmail-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-1.1 2-2V6z" fill="#EA4335"/>
+          <path d="M22 6l-10 7L2 6" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+        Continue with Google
+      </button>
+      <div class="divider">or sign in with email</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="you@example.com" id="loginEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="••••••••" id="loginPassword">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:0.9rem;justify-content:center;" onclick="signInEmail()">Sign In</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:var(--text-muted)">No account yet? <a href="#" style="color:var(--accent);text-decoration:none;" onclick="switchAuthTab('register')">Create one free →</a></p>
+    </div>
+
+    <!-- CREATE ACCOUNT -->
+    <div id="registerStep1" style="display:none">
+      <button class="gmail-btn" onclick="startGmailLogin()">
+        <svg class="gmail-icon" viewBox="0 0 24 24" fill="none">
+          <path d="M22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-1.1 2-2V6z" fill="#EA4335"/>
+          <path d="M22 6l-10 7L2 6" stroke="#fff" stroke-width="1.5" fill="none"/>
+        </svg>
+        Sign up with Google
+      </button>
+      <div class="divider">or create with email</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name</label>
+          <input class="form-input" type="text" placeholder="John" id="regFirst">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name</label>
+          <input class="form-input" type="text" placeholder="Doe" id="regLast">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="you@example.com" id="regEmail">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input class="form-input" type="password" placeholder="At least 8 characters" id="regPassword">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input class="form-input" type="password" placeholder="Repeat password" id="regPassword2">
+      </div>
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:1.2rem">
+        <input type="checkbox" id="regTerms" style="margin-top:3px;accent-color:var(--accent)">
+        <label for="regTerms" style="font-size:0.78rem;color:var(--text-muted);line-height:1.5;cursor:pointer">I agree to the <a href="#" style="color:var(--accent);text-decoration:none">Terms of Service</a> and <a href="#" style="color:var(--accent);text-decoration:none">Privacy Policy</a></label>
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:0.9rem;justify-content:center;" onclick="registerEmail()">Create My Account</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:var(--text-muted)">Already have an account? <a href="#" style="color:var(--accent);text-decoration:none;" onclick="switchAuthTab('signin')">Sign in →</a></p>
+    </div>
+
+    <!-- VERIFY CODE (shared by both flows) -->
+    <div id="loginStep2" style="display:none">
+      <p style="font-size:0.82rem;color:var(--text-muted);text-align:center;margin-bottom:1rem;">A verification code has been generated for <strong id="codeEmail" style="color:var(--text)"></strong> and stored on your local server.</p>
+      <div class="code-box">
+        <div class="code-display" id="codeDisplay">------</div>
+        <div class="code-label">VERIFICATION CODE</div>
+      </div>
+      <div class="code-timer" id="codeTimer">Code expires in <strong>5:00</strong></div>
+      <div class="form-group">
+        <label class="form-label">Enter Code</label>
+        <input class="form-input" type="text" placeholder="Enter 6-digit code" maxlength="6" id="codeInput" style="text-align:center;letter-spacing:8px;font-size:1.2rem;font-weight:700">
+      </div>
+      <button class="btn btn-primary" style="width:100%;padding:13px;font-size:0.9rem;justify-content:center;" onclick="verifyCode()">Verify & Continue</button>
+      <p style="text-align:center;margin-top:1rem;font-size:0.78rem;color:var(--text-muted)"><a href="#" style="color:var(--accent);text-decoration:none;" onclick="goBackLogin()">← Go back</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFICATION -->
+<div class="notif" id="notif">
+  <div class="notif-dot"></div>
+  <span id="notifText"></span>
+</div>
+
+<script>
+const MOVIES = [
+  { id:1, title:"Inception", year:2010, genre:"Sci-Fi", imdb:8.8, badge:"4K", emoji:"🌀", trending:true, desc:"A thief plants an idea deep into a target's subconscious through layered dreams." },
+  { id:2, title:"The Dark Knight", year:2008, genre:"Action", imdb:9.0, badge:"HDR", emoji:"🦇", trending:true, desc:"Batman faces the Joker, a criminal mastermind who seeks to plunge Gotham into anarchy." },
+  { id:3, title:"Interstellar", year:2014, genre:"Sci-Fi", imdb:8.6, badge:"4K", emoji:"🚀", trending:true, desc:"A team of explorers travel through a wormhole in space in an attempt to ensure humanity's survival." },
+  { id:4, title:"Parasite", year:2019, genre:"Thriller", imdb:8.5, badge:"AWARD", emoji:"🏠", trending:true, desc:"Greed and class discrimination threaten the symbiotic relationship between two families." },
+  { id:5, title:"Avengers: Endgame", year:2019, genre:"Action", imdb:8.4, badge:"4K", emoji:"⚡", trending:true, desc:"After Thanos' snap, the Avengers assemble for a time heist to reverse the catastrophe." },
+  { id:6, title:"The Godfather", year:1972, genre:"Drama", imdb:9.2, badge:"CLASSIC", emoji:"🌹", trending:false, desc:"The patriarch of the Corleone dynasty transfers control to his reluctant youngest son." },
+  { id:7, title:"Dune", year:2021, genre:"Sci-Fi", imdb:8.0, badge:"4K", emoji:"🏜️", trending:true, desc:"A noble family becomes embroiled in a war for the most powerful substance in the universe." },
+  { id:8, title:"Everything Everywhere", year:2022, genre:"Sci-Fi", imdb:7.8, badge:"AWARD", emoji:"🥢", trending:false, desc:"A middle-aged laundromat owner must connect with parallel universe versions of herself to save the world." },
+  { id:9, title:"Top Gun: Maverick", year:2022, genre:"Action", imdb:8.3, badge:"4K", emoji:"✈️", trending:true, desc:"After years as a top instructor, Maverick is called to train the best graduates for a dangerous mission." },
+  { id:10, title:"The Shawshank Redemption", year:1994, genre:"Drama", imdb:9.3, badge:"CLASSIC", emoji:"🔒", trending:false, desc:"Two imprisoned men bond over years, finding solace and eventual redemption." },
+  { id:11, title:"Oppenheimer", year:2023, genre:"Drama", imdb:8.3, badge:"IMAX", emoji:"💥", trending:true, desc:"The story of the American scientist who led the development of the atomic bomb." },
+  { id:12, title:"Pulp Fiction", year:1994, genre:"Crime", imdb:8.9, badge:"CLASSIC", emoji:"💼", trending:false, desc:"The lives of two mob hitmen, a boxer, and others interweave in four stories of violence." },
+  { id:13, title:"John Wick: Chapter 4", year:2023, genre:"Action", imdb:7.7, badge:"4K", emoji:"🐶", trending:true, desc:"John Wick takes on the High Table and seeks to reclaim his freedom." },
+  { id:14, title:"Whiplash", year:2014, genre:"Drama", imdb:8.5, badge:"AWARD", emoji:"🥁", trending:false, desc:"A young drummer attends a music conservatory led by a terrifyingly demanding instructor." },
+  { id:15, title:"Blade Runner 2049", year:2017, genre:"Sci-Fi", imdb:8.0, badge:"4K", emoji:"🌃", trending:false, desc:"A young blade runner unearths a long-buried secret that could plunge society into chaos." },
+  { id:16, title:"Spirited Away", year:2001, genre:"Animation", imdb:8.6, badge:"CLASSIC", emoji:"🏮", trending:false, desc:"A sullen ten-year-old girl wanders into a world ruled by gods, witches, and spirits." },
+  { id:17, title:"The Matrix", year:1999, genre:"Sci-Fi", imdb:8.7, badge:"CLASSIC", emoji:"💊", trending:false, desc:"A hacker discovers the world is a simulation and joins a rebellion against machine overlords." },
+  { id:18, title:"Tenet", year:2020, genre:"Action", imdb:7.3, badge:"4K", emoji:"⏪", trending:false, desc:"Armed with a single word, a CIA operative embarks on a mission through time inversion." },
+  { id:19, title:"Midsommar", year:2019, genre:"Horror", imdb:7.1, badge:"DIRECTOR'S CUT", emoji:"🌸", trending:false, desc:"A couple travel to Sweden to visit a midsummer festival that devolves into a sinister ordeal." },
+  { id:20, title:"Poor Things", year:2023, genre:"Drama", imdb:7.9, badge:"AWARD", emoji:"⚡", trending:true, desc:"A young woman is brought back to life and embarks on a journey of self-discovery." },
+  { id:21, title:"The Prestige", year:2006, genre:"Thriller", imdb:8.5, badge:"4K", emoji:"🎩", trending:false, desc:"Two stage magicians engage in a competitive rivalry that escalates into darker obsession." },
+  { id:22, title:"Mad Max: Fury Road", year:2015, genre:"Action", imdb:8.1, badge:"4K", emoji:"🔥", trending:false, desc:"In a post-apocalyptic wasteland, Max teams with Furiosa to flee from a cult leader." },
+  { id:23, title:"Arrival", year:2016, genre:"Sci-Fi", imdb:7.9, badge:"4K", emoji:"🛸", trending:false, desc:"A linguist works with the military to communicate with extraterrestrial visitors." },
+  { id:24, title:"Get Out", year:2017, genre:"Horror", imdb:7.7, badge:"AWARD", emoji:"🪑", trending:false, desc:"A Black man uncovers disturbing secrets when he meets his white girlfriend's family." },
+];
+
+const GENRES = ["All", "Action", "Sci-Fi", "Drama", "Thriller", "Crime", "Horror", "Animation"];
+const PLANS = [
+  { name:"Free", price:0, desc:"Start watching with no commitment", color:"", features:["HD Streaming (720p)","1 screen at a time","Limited movie library","Ads supported"], no:["4K Ultra HD","Downloads","Dolby Atmos","Exclusive releases"] },
+  { name:"Basic", price:1, desc:"Perfect for casual viewers", featured:false, color:"", features:["HD Streaming (1080p)","2 screens simultaneously","Full movie library","Download 10 titles","Standard audio","Ad-free experience"], no:["4K Ultra HD","Dolby Atmos","Exclusive releases"] },
+  { name:"Premium", price:2, desc:"Our most popular plan", featured:true, color:"", features:["4K Ultra HD streaming","4 screens simultaneously","Unlimited movies","Download 30 titles","Dolby Atmos audio","Early access releases","Ad-free experience","Priority support"], no:[] },
+];
+
+let activeGenre = "All";
+let selectedPlan = PLANS[2];
+let currentUser = null;
+let authCode = null;
+let codeTimerInterval = null;
+let searchQuery = "";
+
+// RENDER
+function renderGenres() {
+  const el = document.getElementById("genreFilter");
+  el.innerHTML = GENRES.map(g => `<div class="genre-pill ${g===activeGenre?'active':''}" onclick="setGenre('${g}')">${g}</div>`).join("");
+}
+
+function setGenre(g) {
+  activeGenre = g;
+  renderGenres();
+  renderMovies();
+}
+
+function filterMovies() {
+  searchQuery = document.getElementById("searchInput").value.toLowerCase();
+  renderMovies();
+}
+
+function renderMovies() {
+  const grid = document.getElementById("moviesGrid");
+  const count = document.getElementById("movieCount");
+  let movies = MOVIES;
+  if (activeGenre !== "All") movies = movies.filter(m => m.genre === activeGenre);
+  if (searchQuery) movies = movies.filter(m => m.title.toLowerCase().includes(searchQuery) || m.genre.toLowerCase().includes(searchQuery));
+  count.textContent = `${movies.length} films`;
+  grid.innerHTML = movies.map(movieCard).join("");
+}
+
+function movieCard(m) {
+  const stars = "★".repeat(Math.round(m.imdb/2)) + "☆".repeat(5 - Math.round(m.imdb/2));
+  return `<div class="movie-card" onclick="openMovie(${m.id})">
+    <div style="position:relative">
+      <div class="movie-poster-placeholder" style="background:linear-gradient(135deg,${posterGradient(m.genre)})">
+        <span style="font-size:3.5rem">${m.emoji}</span>
+        <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;opacity:0.6;text-transform:uppercase">${m.genre}</span>
+      </div>
+      <div class="movie-poster-overlay"></div>
+      <div class="movie-badge">${m.badge}</div>
+      <div class="imdb-badge">
+        <svg viewBox="0 0 24 24"><path d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path fill="var(--bg-void)" d="M6 8h2v8H6zM10 8h2l1.5 4 1.5-4h2v8h-2v-5l-1.5 4-1.5-4v5h-2zM18 8h2v8h-2z"/></svg>
+        ${m.imdb}
+      </div>
+      <div class="movie-play-btn">
+        <div class="play-circle">
+          <svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="movie-info">
+      <div class="movie-title">${m.title}</div>
+      <div class="movie-meta">
+        <span>${m.year}</span>
+        <span class="movie-genre-tag">${m.genre}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function posterGradient(genre) {
+  const map = { "Sci-Fi":"#0a0a2e,#1a1a4e", "Action":"#1a0a0a,#3a1010", "Drama":"#0a1a0a,#1a2a1a", "Thriller":"#1a1a0a,#2a2a10", "Crime":"#12080e,#200e1a", "Horror":"#0a0a0a,#1a0808", "Animation":"#0a1a2a,#102030" };
+  return map[genre] || "#0a0a18,#1a1a28";
+}
+
+function renderFeatured() {
+  const row = document.getElementById("featuredRow");
+  const featured = MOVIES.filter(m => m.trending);
+  row.innerHTML = featured.map(m => `<div class="featured-card" onclick="openMovie(${m.id})">
+    <div class="featured-poster-placeholder" style="background:linear-gradient(135deg,${posterGradient(m.genre)})">
+      <span style="font-size:5rem">${m.emoji}</span>
+    </div>
+    <div class="featured-info">
+      <div class="featured-title">${m.title}</div>
+      <div class="featured-desc">${m.desc}</div>
+      <div class="featured-footer">
+        <div style="display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--gold)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="var(--gold)"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          IMDb ${m.imdb}
+        </div>
+        <div style="font-size:0.72rem;background:rgba(192,132,252,.12);color:var(--accent);padding:3px 8px;border-radius:4px;font-weight:600">${m.badge}</div>
+      </div>
+    </div>
+  </div>`).join("");
+}
+
+function renderPlans() {
+  const grid = document.getElementById("plansGrid");
+  grid.innerHTML = PLANS.map((p,i) => `<div class="plan-card ${p.featured?'featured-plan':''} ${selectedPlan.name===p.name?'selected':''}" onclick="selectPlan(${i})">
+    ${p.featured?'<div class="plan-popular">Most Popular</div>':''}
+    <div class="plan-name">${p.name}</div>
+    <div class="plan-price">${p.price===0?'Free':'$'+p.price}<span>${p.price===0?'forever':'/month'}</span></div>
+    <div class="plan-desc">${p.desc}</div>
+    <ul class="plan-features">
+      ${p.features.map(f=>`<li>${f}</li>`).join('')}
+      ${p.no.map(f=>`<li class="no">${f}</li>`).join('')}
+    </ul>
+    <button class="btn ${selectedPlan.name===p.name?'btn-primary':'btn-secondary'}" style="width:100%;justify-content:center;padding:12px" onclick="event.stopPropagation();selectPlan(${i});switchTab('payment')">
+      ${selectedPlan.name===p.name?'Selected — Continue →':'Choose Plan'}
+    </button>
+  </div>`).join("");
+}
+
+function selectPlan(i) {
+  selectedPlan = PLANS[i];
+  const priceStr = selectedPlan.price === 0 ? "Free" : `$${selectedPlan.price}/mo`;
+  document.getElementById("selectedPlanName").textContent = `${selectedPlan.name} · ${priceStr}`;
+  document.getElementById("totalAmount").textContent = selectedPlan.price === 0 ? "$0.00" : `$${selectedPlan.price.toFixed(2)}`;
+  const payBtn = document.querySelector("#paymentSection .btn-primary");
+  if (payBtn) payBtn.textContent = selectedPlan.price === 0 ? "Start Free →" : "Confirm & Subscribe";
+  renderPlans();
+  renderPaymentDetails();
+}
+
+function renderPaymentDetails() {
+  const el = document.getElementById("paymentPlanDetails");
+  el.innerHTML = selectedPlan.features.map(f => `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border)">
+    <span style="color:var(--success);font-size:1rem">✓</span>
+    <span style="font-size:0.85rem;color:var(--text-muted)">${f}</span>
+  </div>`).join("");
+}
+
+// TABS
+function switchTab(tab) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+  document.getElementById("plansSection").style.display = tab==="plans"?"block":"none";
+  document.getElementById("paymentSection").style.display = tab==="payment"?"block":"none";
+  document.querySelectorAll(".tab")[tab==="plans"?0:1].classList.add("active");
+  if (tab==="payment") renderPaymentDetails();
+}
+
+// MOVIE OPEN
+function openMovie(id) {
+  const m = MOVIES.find(x=>x.id===id);
+  if (!m) return;
+  if (!currentUser) { openLogin(); notify("Sign in to watch " + m.title); return; }
+  notify("▶ Playing " + m.title + " in " + m.badge);
+}
+
+// PAYMENT
+function formatCard(el) {
+  let v = el.value.replace(/\D/g,"").substring(0,16);
+  el.value = v.replace(/(.{4})/g,"$1 ").trim();
+}
+function formatExpiry(el) {
+  let v = el.value.replace(/\D/g,"").substring(0,4);
+  if (v.length > 2) v = v.slice(0,2) + " / " + v.slice(2);
+  el.value = v;
+}
+function processPayment() {
+  if (!currentUser) { openLogin(); notify("Please sign in before subscribing"); return; }
+  if (selectedPlan.price === 0) {
+    notify("🎉 You're now on the Free plan. Enjoy StreamVault!");
+  } else {
+    notify("🎉 Welcome to StreamVault " + selectedPlan.name + "! Enjoy streaming.");
+  }
+}
+
+// LOGIN
+function openLogin() { document.getElementById("loginModal").classList.add("open"); }
+function closeLogin() { document.getElementById("loginModal").classList.remove("open"); clearInterval(codeTimerInterval); }
+function closeLoginOutside(e) { if (e.target===document.getElementById("loginModal")) closeLogin(); }
+
+function startGmailLogin() {
+  const email = "user@gmail.com";
+  document.getElementById("codeEmail").textContent = email;
+  generateAndShowCode(email);
+}
+
+function signInEmail() {
+  const email = document.getElementById("loginEmail").value;
+  if (!email) { notify("Please enter your email"); return; }
+  document.getElementById("codeEmail").textContent = email;
+  generateAndShowCode(email);
+}
+
+let pendingName = null;
+
+function generateAndShowCode(email, name) {
+  pendingName = name || null;
+  authCode = Math.floor(100000 + Math.random() * 900000).toString();
+  document.getElementById("codeDisplay").textContent = authCode;
+  document.getElementById("loginStep1").style.display = "none";
+  document.getElementById("registerStep1").style.display = "none";
+  document.getElementById("loginStep2").style.display = "block";
+
+  // Send to local server
+  fetch("http://localhost:3000/store-code", {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({email, code:authCode, timestamp:Date.now()})
+  }).catch(()=>{}); // silently fail if server not running
+
+  // Timer
+  let secs = 300;
+  clearInterval(codeTimerInterval);
+  codeTimerInterval = setInterval(()=>{
+    secs--;
+    const m = Math.floor(secs/60), s = secs%60;
+    document.getElementById("codeTimer").innerHTML = `Code expires in <strong>${m}:${s.toString().padStart(2,"0")}</strong>`;
+    if (secs<=0) { clearInterval(codeTimerInterval); document.getElementById("codeDisplay").textContent = "EXPIRED"; }
+  },1000);
+}
+
+function verifyCode() {
+  const entered = document.getElementById("codeInput").value.trim();
+  if (entered === authCode) {
+    const email = document.getElementById("codeEmail").textContent;
+    const displayName = pendingName || email.split("@")[0];
+    currentUser = { email, name: displayName };
+    clearInterval(codeTimerInterval);
+    closeLogin();
+    document.getElementById("userAvatar").style.display = "flex";
+    document.getElementById("userAvatar").textContent = displayName[0].toUpperCase();
+    document.querySelector(".nav-right .btn-ghost").style.display = "none";
+    notify("✓ Welcome, " + displayName + "!");
+    pendingName = null;
+  } else {
+    notify("Incorrect code. Please try again.");
+    document.getElementById("codeInput").value = "";
+    document.getElementById("codeInput").focus();
+  }
+}
+
+function goBackLogin() {
+  clearInterval(codeTimerInterval);
+  document.getElementById("loginStep2").style.display = "none";
+  if (pendingName) {
+    switchAuthTab('register');
+  } else {
+    switchAuthTab('signin');
+  }
+}
+
+function switchAuthTab(tab) {
+  const isSignIn = tab === 'signin';
+  document.getElementById("loginStep1").style.display = isSignIn ? "block" : "none";
+  document.getElementById("registerStep1").style.display = !isSignIn ? "block" : "none";
+  document.getElementById("loginStep2").style.display = "none";
+  const tabSI = document.getElementById("tabSignIn");
+  const tabReg = document.getElementById("tabRegister");
+  tabSI.style.background = isSignIn ? "linear-gradient(135deg,var(--accent),var(--accent2))" : "transparent";
+  tabSI.style.color = isSignIn ? "#fff" : "var(--text-muted)";
+  tabReg.style.background = !isSignIn ? "linear-gradient(135deg,var(--accent),var(--accent2))" : "transparent";
+  tabReg.style.color = !isSignIn ? "#fff" : "var(--text-muted)";
+}
+
+function switchToRegister() { switchAuthTab('register'); }
+
+function registerEmail() {
+  const first = document.getElementById("regFirst").value.trim();
+  const last = document.getElementById("regLast").value.trim();
+  const email = document.getElementById("regEmail").value.trim();
+  const pass = document.getElementById("regPassword").value;
+  const pass2 = document.getElementById("regPassword2").value;
+  const terms = document.getElementById("regTerms").checked;
+  if (!first || !last) { notify("Please enter your full name"); return; }
+  if (!email || !email.includes("@")) { notify("Please enter a valid email"); return; }
+  if (pass.length < 8) { notify("Password must be at least 8 characters"); return; }
+  if (pass !== pass2) { notify("Passwords do not match"); return; }
+  if (!terms) { notify("Please accept the Terms of Service"); return; }
+  document.getElementById("codeEmail").textContent = email;
+  generateAndShowCode(email, first + " " + last);
+}
+
+// SERVER SETUP
+const SERVER_CODE = `// StreamVault Auth Server
+// Run: node server.js
+// Requires: npm install express cors
+
+const express = require('express');
+const cors    = require('cors');
+const fs      = require('fs');
+const app     = express();
+
+app.use(cors());
+app.use(express.json());
+
+const DB_FILE = './auth-codes.json';
+
+// Load or init database
+function loadDB() {
+  try { return JSON.parse(fs.readFileSync(DB_FILE)); }
+  catch { return {}; }
+}
+function saveDB(data) {
+  fs.writeFileSync(DB_FILE, JSON.stringify(data, null, 2));
+}
+
+// Store a new auth code
+app.post('/store-code', (req, res) => {
+  const { email, code, timestamp } = req.body;
+  if (!email || !code) return res.status(400).json({ error: 'Missing fields' });
+  const db = loadDB();
+  db[email] = { code, timestamp, used: false };
+  saveDB(db);
+  console.log(\`[AUTH] Code \${code} stored for \${email}\`);
+  res.json({ success: true });
+});
+
+// Verify a submitted code
+app.post('/verify-code', (req, res) => {
+  const { email, code } = req.body;
+  const db = loadDB();
+  const entry = db[email];
+  if (!entry) return res.json({ valid: false, reason: 'No code found' });
+  if (entry.used) return res.json({ valid: false, reason: 'Code already used' });
+  if (Date.now() - entry.timestamp > 5 * 60 * 1000)
+    return res.json({ valid: false, reason: 'Code expired' });
+  if (entry.code !== code) return res.json({ valid: false, reason: 'Wrong code' });
+  entry.used = true;
+  saveDB(db);
+  console.log(\`[AUTH] \${email} verified successfully\`);
+  res.json({ valid: true });
+});
+
+// List all sessions (admin)
+app.get('/sessions', (req, res) => {
+  res.json(loadDB());
+});
+
+const PORT = 3000;
+app.listen(PORT, () => {
+  console.log(\`StreamVault Auth Server running on http://localhost:\${PORT}\`);
+  console.log('Endpoints: POST /store-code, POST /verify-code, GET /sessions');
+});`;
+
+function showServer() {
+  const section = document.getElementById("serverSetup");
+  section.style.display = section.style.display==="none" ? "block" : "none";
+  if (section.style.display==="block") {
+    document.getElementById("serverCode").textContent = SERVER_CODE;
+    section.scrollIntoView({behavior:"smooth"});
+  }
+}
+
+function copyServerCode() {
+  navigator.clipboard.writeText(SERVER_CODE).then(()=>notify("Server code copied to clipboard!"));
+}
+
+// SCROLL TO
+function scrollTo(id) {
+  document.querySelector(id)?.scrollIntoView({behavior:"smooth"});
+}
+
+// NOTIFY
+let notifTimer;
+function notify(msg) {
+  const el = document.getElementById("notif");
+  document.getElementById("notifText").textContent = msg;
+  el.classList.add("show");
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(()=>el.classList.remove("show"), 3500);
+}
+
+// SCROLL ANIMATIONS
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add("visible"); });
+},{threshold:0.1});
+document.querySelectorAll(".fade-in").forEach(el=>observer.observe(el));
+
+// INIT
+renderGenres();
+renderMovies();
+renderFeatured();
+renderPlans();
+</script>
+</body>
+</html>
